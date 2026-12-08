@@ -18,7 +18,7 @@ body:
     id: provider
     attributes:
       label: Provider
-      placeholder: "Codex CLI, Claude CLI, Anthropic API, OpenAI-compatible, DeepSeek-compatible"
+      placeholder: "Codex CLI, Claude CLI, Anthropic API, OpenAI-compatible, DeepSeek-compatible, Grok (xAI)"
   - type: textarea
     id: summary
     attributes:

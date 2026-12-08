@@ -8,7 +8,7 @@
 
 - UnrealAgent의 .NET backend는 Anthropic SDK, Microsoft Extensions, ReverseMarkdown, ProtectedData, YamlDotNet 등을 사용합니다.
 - Unreal Engine, Epic 제공 플러그인, 사용자의 호스트 프로젝트 플러그인은 각각 별도 라이선스/EULA를 따릅니다.
-- Codex CLI, Claude CLI, Anthropic, OpenAI 호환 API, DeepSeek 호환 API는 각 provider의 약관과 과금 정책을 따릅니다.
+- Codex CLI, Claude CLI, Anthropic, OpenAI 호환 API, DeepSeek 호환 API, Grok (xAI)는 각 provider의 약관과 과금 정책을 따릅니다.
 - 공개 패키지에는 개인 설정, API 키, `.unrealagent` 런타임 상태, 로그, 호스트 프로젝트 전용 문서/에셋을 포함하지 마세요.
 
 ---
@@ -54,6 +54,7 @@ UnrealAgent can call user-configured providers and local CLIs:
 - Anthropic API
 - OpenAI-compatible APIs
 - DeepSeek-compatible APIs
+- Grok (xAI) via the OpenAI-compatible Chat Completions API
 
 Provider names and trademarks belong to their respective owners. Users are responsible for their provider accounts, billing, model availability, and terms of service.
 

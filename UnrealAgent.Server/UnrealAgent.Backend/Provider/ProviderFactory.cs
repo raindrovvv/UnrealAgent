@@ -9,7 +9,7 @@ public sealed class ProviderFactory(IEnumerable<IModelProvider> Providers)
 {
     public IModelProvider GetProvider(string ProviderId)
     {
-        if (ProviderId is AuthConfig.DeepSeekProvider or AuthConfig.OpenAIProvider)
+        if (ProviderId is AuthConfig.DeepSeekProvider or AuthConfig.OpenAIProvider or AuthConfig.XaiProvider)
         {
             return Providers.OfType<OpenAICompatProvider>().First();
         }

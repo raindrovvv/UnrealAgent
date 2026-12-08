@@ -24,7 +24,7 @@ UnrealAgent MCP server in Unreal Editor
 | Unreal Engine | UE 5.7 또는 호환 빌드 |
 | .NET | .NET 10 SDK/Runtime |
 | Python | 3.8 이상, stdio MCP proxy 사용 시 |
-| AI provider | Codex CLI, Claude CLI, Anthropic API, OpenAI 호환 API, DeepSeek 호환 API 중 하나 |
+| AI provider | Codex CLI, Claude CLI, Anthropic API, OpenAI 호환 API, DeepSeek 호환 API, Grok (xAI) 중 하나 |
 
 ## Unreal 프로젝트 설치
 
@@ -106,7 +106,7 @@ The in-editor chat UI runs on `http://127.0.0.1:55558` by default.
 | Unreal Engine | UE 5.7 or compatible build |
 | .NET | .NET 10 SDK/Runtime |
 | Python | 3.8+ for the stdio MCP proxy |
-| AI provider | Codex CLI, Claude CLI, Anthropic API, OpenAI-compatible API, or DeepSeek-compatible API |
+| AI provider | Codex CLI, Claude CLI, Anthropic API, OpenAI-compatible API, DeepSeek-compatible API, or Grok (xAI) |
 
 ## Install in an Unreal Project
 

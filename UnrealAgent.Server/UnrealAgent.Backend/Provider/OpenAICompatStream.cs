@@ -10,7 +10,7 @@ using Block = UnrealAgent.Backend.Core.Block;
 namespace UnrealAgent.Backend.Provider;
 
 /// <summary>
-/// OpenAI 호환 Chat Completions 요청 컨텍스트입니다. (OpenAI / DeepSeek 공용)
+/// OpenAI 호환 Chat Completions 요청 컨텍스트입니다. (OpenAI / DeepSeek / xAI 공용)
 /// </summary>
 public sealed record OpenAICompatRequest(
     string BaseUrl,
