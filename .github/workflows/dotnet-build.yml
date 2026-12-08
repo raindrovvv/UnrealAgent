@@ -25,3 +25,6 @@ jobs:
 
       - name: Build
         run: dotnet build -c Release --no-restore UnrealAgent.Server/UnrealAgent.Frontend/UnrealAgent.Frontend.csproj
+
+      - name: Test
+        run: dotnet test -c Release UnrealAgent.Server/UnrealAgent.Backend.Tests/UnrealAgent.Backend.Tests.csproj

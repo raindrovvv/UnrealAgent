@@ -21,6 +21,7 @@ public sealed class AuthConfig
     public const string CodexProvider = "codex_cli";
     public const string DeepSeekProvider = "deepseek";
     public const string OpenAIProvider = "openai";
+    public const string XaiProvider = "xai";
 
     /// <summary>설정 파일 경로입니다.</summary>
     private readonly string ConfigPath = Path.Combine(AgentPaths.UserConfigDir, "AuthConfig.json");
@@ -42,6 +43,9 @@ public sealed class AuthConfig
     /// <summary>DeepSeek API 키입니다. 미설정 시 환경변수 DEEPSEEK_API_KEY를 사용합니다.</summary>
     private string? DeepSeekApiKeyValue;
 
+    /// <summary>xAI API 키입니다. 미설정 시 환경변수 XAI_API_KEY를 사용합니다.</summary>
+    private string? XaiApiKeyValue;
+
     /// <summary>Codex CLI 모델입니다.</summary>
     public string CodexModel { get; private set; } = "gpt-5.5";
 
@@ -54,12 +58,14 @@ public sealed class AuthConfig
     public string? AnthropicApiKey => FirstNonEmpty(AnthropicApiKeyValue, Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY"));
     public string? OpenAIApiKey => FirstNonEmpty(OpenAIApiKeyValue, Environment.GetEnvironmentVariable("OPENAI_API_KEY"));
     public string? DeepSeekApiKey => FirstNonEmpty(DeepSeekApiKeyValue, Environment.GetEnvironmentVariable("DEEPSEEK_API_KEY"));
+    public string? XaiApiKey => FirstNonEmpty(XaiApiKeyValue, Environment.GetEnvironmentVariable("XAI_API_KEY"));
 
     public bool bIsAnthropicSelected => ActiveProvider == AnthropicProvider;
     public bool bIsClaudeCliSelected => ActiveProvider == ClaudeCliProvider;
     public bool bIsCodexSelected => ActiveProvider == CodexProvider;
     public bool bIsDeepSeekSelected => ActiveProvider == DeepSeekProvider;
     public bool bIsOpenAISelected => ActiveProvider == OpenAIProvider;
+    public bool bIsXaiSelected => ActiveProvider == XaiProvider;
 
     /// <summary>Anthropic API 키로 구성된 클라이언트입니다. 키 변경 시 자동 갱신됩니다.</summary>
     public AnthropicClient? Client { get; private set; }
@@ -69,7 +75,7 @@ public sealed class AuthConfig
     /// </summary>
     public void SelectProvider(string Provider)
     {
-        if (Provider is not (AnthropicProvider or ClaudeCliProvider or CodexProvider or DeepSeekProvider or OpenAIProvider))
+        if (Provider is not (AnthropicProvider or ClaudeCliProvider or CodexProvider or DeepSeekProvider or OpenAIProvider or XaiProvider))
             return;
 
         ActiveProvider = Provider;
@@ -88,6 +94,7 @@ public sealed class AuthConfig
             case AnthropicProvider: AnthropicApiKeyValue = Trimmed; break;
             case OpenAIProvider:    OpenAIApiKeyValue = Trimmed; break;
             case DeepSeekProvider:  DeepSeekApiKeyValue = Trimmed; break;
+            case XaiProvider:       XaiApiKeyValue = Trimmed; break;
             default: return;
         }
 
@@ -100,6 +107,7 @@ public sealed class AuthConfig
         AnthropicProvider => !string.IsNullOrEmpty(AnthropicApiKeyValue),
         OpenAIProvider => !string.IsNullOrEmpty(OpenAIApiKeyValue),
         DeepSeekProvider => !string.IsNullOrEmpty(DeepSeekApiKeyValue),
+        XaiProvider => !string.IsNullOrEmpty(XaiApiKeyValue),
         _ => false
     };
 
@@ -147,9 +155,11 @@ public sealed class AuthConfig
             ["anthropic_api_key"] = null,
             ["openai_api_key"] = null,
             ["deepseek_api_key"] = null,
+            ["xai_api_key"] = null,
             ["anthropic_api_key_protected"] = ProtectSecret(AnthropicApiKeyValue),
             ["openai_api_key_protected"] = ProtectSecret(OpenAIApiKeyValue),
             ["deepseek_api_key_protected"] = ProtectSecret(DeepSeekApiKeyValue),
+            ["xai_api_key_protected"] = ProtectSecret(XaiApiKeyValue),
             ["codex_model"] = CodexModel,
             ["codex_reasoning_effort"] = CodexReasoningEffort,
             ["claude_cli_model"] = ClaudeCliModel
@@ -182,11 +192,13 @@ public sealed class AuthConfig
             CodexProvider => CodexProvider,
             DeepSeekProvider => DeepSeekProvider,
             OpenAIProvider => OpenAIProvider,
+            XaiProvider => XaiProvider,
             _ => ClaudeCliProvider
         };
         AnthropicApiKeyValue = ReadSecret(Root, "anthropic_api_key_protected", "anthropic_api_key");
         OpenAIApiKeyValue = ReadSecret(Root, "openai_api_key_protected", "openai_api_key");
         DeepSeekApiKeyValue = ReadSecret(Root, "deepseek_api_key_protected", "deepseek_api_key");
+        XaiApiKeyValue = ReadSecret(Root, "xai_api_key_protected", "xai_api_key");
         CodexModel = Root["codex_model"]?.GetValue<string>() ?? "gpt-5.5";
         CodexReasoningEffort = Root["codex_reasoning_effort"]?.GetValue<string>() ?? "medium";
         ClaudeCliModel = Root["claude_cli_model"]?.GetValue<string>() ?? "";
@@ -211,6 +223,8 @@ public sealed class AuthConfig
                 => "DeepSeek API 키가 설정되지 않았습니다. 설정에서 키를 입력하거나 DEEPSEEK_API_KEY 환경변수를 설정해주세요.",
             OpenAIProvider when string.IsNullOrEmpty(OpenAIApiKey)
                 => "OpenAI API 키가 설정되지 않았습니다. 설정에서 키를 입력하거나 OPENAI_API_KEY 환경변수를 설정해주세요.",
+            XaiProvider when string.IsNullOrEmpty(XaiApiKey)
+                => "xAI API 키가 설정되지 않았습니다. 설정에서 키를 입력하거나 XAI_API_KEY 환경변수를 설정해주세요.",
             _ => null
         };
 
@@ -276,5 +290,6 @@ public sealed class AuthConfig
     private static bool HasLegacyPlaintextKey(JsonNode Root)
         => !string.IsNullOrWhiteSpace(Root["anthropic_api_key"]?.GetValue<string>())
            || !string.IsNullOrWhiteSpace(Root["openai_api_key"]?.GetValue<string>())
-           || !string.IsNullOrWhiteSpace(Root["deepseek_api_key"]?.GetValue<string>());
+           || !string.IsNullOrWhiteSpace(Root["deepseek_api_key"]?.GetValue<string>())
+           || !string.IsNullOrWhiteSpace(Root["xai_api_key"]?.GetValue<string>());
 }

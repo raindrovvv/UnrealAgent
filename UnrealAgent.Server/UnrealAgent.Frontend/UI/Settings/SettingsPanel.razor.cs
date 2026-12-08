@@ -37,6 +37,7 @@ public partial class SettingsPanel
     private string AnthropicKeyInput = "";
     private string OpenAIKeyInput = "";
     private string DeepSeekKeyInput = "";
+    private string XaiKeyInput = "";
 
     private static readonly string[] CodexModelPresets = ["gpt-5.5", "gpt-5.4"];
 
@@ -102,6 +103,7 @@ public partial class SettingsPanel
         AuthConfig.AnthropicProvider => !string.IsNullOrEmpty(Auth.AnthropicApiKey),
         AuthConfig.OpenAIProvider => !string.IsNullOrEmpty(Auth.OpenAIApiKey),
         AuthConfig.DeepSeekProvider => !string.IsNullOrEmpty(Auth.DeepSeekApiKey),
+        AuthConfig.XaiProvider => !string.IsNullOrEmpty(Auth.XaiApiKey),
         _ => false
     };
 }

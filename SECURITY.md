@@ -20,7 +20,7 @@ UnrealAgent는 로컬 Unreal Editor 자동화 도구입니다. AI provider와 MC
 UnrealAgent는 다음 인증 경로를 지원합니다.
 
 - Codex CLI / Claude CLI의 로컬 로그인 상태
-- Anthropic, OpenAI 호환, DeepSeek 호환 API 키
+- Anthropic, OpenAI 호환, DeepSeek 호환, xAI (Grok) API 키
 
 API 키는 설정 패널 또는 환경변수로 관리하세요. 채팅 메시지에 비밀키를 붙여넣지 마세요. `.unrealagent` 런타임 설정, 로그, provider 출력은 공개 저장소에 커밋하지 마세요.
 
@@ -29,6 +29,7 @@ API 키는 설정 패널 또는 환경변수로 관리하세요. 채팅 메시�
 - `ANTHROPIC_API_KEY`
 - `OPENAI_API_KEY`
 - `DEEPSEEK_API_KEY`
+- `XAI_API_KEY`
 
 ## 위험도가 높은 작업
 
@@ -75,7 +76,7 @@ UnrealAgent is a local Unreal Editor automation tool. AI providers and MCP clien
 UnrealAgent supports:
 
 - Local Codex CLI / Claude CLI login state
-- API keys for Anthropic, OpenAI-compatible, and DeepSeek-compatible providers
+- API keys for Anthropic, OpenAI-compatible, DeepSeek-compatible, and xAI (Grok) providers
 
 Manage API keys through settings or environment variables. Do not paste secrets into chat prompts. Do not commit `.unrealagent` runtime config, logs, or provider output to public repositories.
 
@@ -84,6 +85,7 @@ Supported environment variables:
 - `ANTHROPIC_API_KEY`
 - `OPENAI_API_KEY`
 - `DEEPSEEK_API_KEY`
+- `XAI_API_KEY`
 
 ## High-Risk Actions
 

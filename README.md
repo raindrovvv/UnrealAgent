@@ -12,7 +12,7 @@ Made by **raindrovvv** — for Unreal creators building faster with AI.
 
 ![UnrealAgent panel preview](Docs/assets/unrealagent-panel-preview.svg)
 
-UnrealAgent는 Unreal Editor 안에서 동작하는 로컬 AI 에이전트 하네스입니다. 에디터 상태 조회, 레벨/에셋/Blueprint/UMG 조작, 뷰포트 캡처, 문서 RAG, 멀티모달 이미지 첨부, Codex/Claude/API provider 연결을 하나의 인에디터 Chat UI와 MCP 도구 레이어로 묶습니다.
+UnrealAgent는 Unreal Editor 안에서 동작하는 로컬 AI 에이전트 하네스입니다. 에디터 상태 조회, 레벨/에셋/Blueprint/UMG 조작, 뷰포트 캡처, 문서 RAG, 멀티모달 이미지 첨부, Codex/Claude/Grok/API provider 연결을 하나의 인에디터 Chat UI와 MCP 도구 레이어로 묶습니다.
 
 현재 상태는 **`0.1.0-alpha`** 입니다. 소스 제어가 켜진 프로젝트에서 테스트하고, 넓은 범위의 에셋/레벨 변경 전에는 반드시 백업 또는 커밋을 남기세요.
 
@@ -20,7 +20,8 @@ UnrealAgent는 Unreal Editor 안에서 동작하는 로컬 AI 에이전트 하�
 
 - Unreal Editor 안에서 열리는 Chat UI
 - 로컬 HTTP MCP 서버와 stdio MCP 프록시
-- Codex CLI, Claude CLI, Anthropic API, OpenAI 호환 API, DeepSeek 호환 API provider 지원
+- Codex CLI, Claude CLI, Anthropic API, OpenAI 호환 API, DeepSeek 호환 API, Grok (xAI) provider 지원
+- Supports Grok (xAI)
 - 레벨 액터, 에셋 검색/저장/삭제/복제, Blueprint, UMG Widget Tree, Material, Niagara, Control Rig, Enhanced Input, Output Log, Viewport Capture 도구
 - 전용 도구가 없을 때 사용할 수 있는 Editor Python fallback
 - 이미지 첨부 및 vision 지원 provider용 멀티모달 입력
@@ -36,7 +37,7 @@ UnrealAgent는 Unreal Editor 안에서 동작하는 로컬 AI 에이전트 하�
 - provider 중 하나 이상
   - Codex CLI 로그인
   - Claude CLI 로그인
-  - Anthropic/OpenAI 호환/DeepSeek 호환 API 키
+  - Anthropic/OpenAI 호환/DeepSeek 호환/xAI API 키
 
 ## 설치
 
@@ -84,6 +85,14 @@ UnrealAgent 설정 패널에서 provider를 선택합니다.
 | Anthropic API | API 키 또는 `ANTHROPIC_API_KEY` |
 | OpenAI 호환 API | API 키 또는 `OPENAI_API_KEY` |
 | DeepSeek 호환 API | API 키 또는 `DEEPSEEK_API_KEY` |
+| Grok (xAI) | API 키 또는 `XAI_API_KEY` |
+
+Supports Grok (xAI).
+
+1. 채팅 입력의 모델 목록에서 **Grok 4.7**을 선택합니다. 이 선택이 xAI 프로바이더를 켭니다.
+2. 설정 패널의 Grok (xAI) 칸에 API 키를 저장하거나, 환경변수 `XAI_API_KEY`를 설정합니다.
+3. 호출 주소는 `https://api.x.ai/v1` Chat Completions입니다. 기본 모델은 `grok-4.7`입니다.
+4. Windows에서는 설정에 저장한 키가 사용자 계정(DPAPI)으로 보호됩니다. 그 외 환경에서는 `XAI_API_KEY`를 사용하세요. 키는 저장소에 커밋하지 마세요.
 
 API 키는 가능한 한 설정 패널 또는 환경변수로 관리하고, 채팅 메시지에 직접 붙여넣지 마세요.
 
@@ -163,7 +172,7 @@ Built by **raindrovvv** for creators who want AI inside Unreal Editor.
 
 ⭐ If UnrealAgent helps your workflow or you want to support its development, please star the repository. It helps more Unreal creators discover the project.
 
-UnrealAgent is a local AI agent harness for Unreal Editor. It combines an in-editor chat UI, MCP tools, editor automation, viewport capture, lightweight project-doc RAG, multimodal image input, and provider integrations for Codex, Claude, Anthropic/OpenAI-compatible APIs, and DeepSeek-compatible APIs.
+UnrealAgent is a local AI agent harness for Unreal Editor. It combines an in-editor chat UI, MCP tools, editor automation, viewport capture, lightweight project-doc RAG, multimodal image input, and provider integrations for Codex, Claude, Grok (xAI), Anthropic/OpenAI-compatible APIs, and DeepSeek-compatible APIs.
 
 The current release status is **`0.1.0-alpha`**. Use it in source-controlled projects and commit or back up your work before broad asset or level changes.
 
@@ -171,7 +180,8 @@ The current release status is **`0.1.0-alpha`**. Use it in source-controlled pro
 
 - In-editor UnrealAgent chat panel
 - Local HTTP MCP server and stdio MCP proxy
-- Provider support for Codex CLI, Claude CLI, Anthropic API, OpenAI-compatible APIs, and DeepSeek-compatible APIs
+- Provider support for Codex CLI, Claude CLI, Anthropic API, OpenAI-compatible APIs, DeepSeek-compatible APIs, and Grok (xAI)
+- Supports Grok (xAI)
 - Native tools for level actors, assets, Blueprints, UMG widget trees, materials, Niagara, Control Rig, Enhanced Input, output logs, and viewport capture
 - Editor Python fallback for tasks without a dedicated native tool
 - Image attachments for vision-capable providers
@@ -187,7 +197,7 @@ The current release status is **`0.1.0-alpha`**. Use it in source-controlled pro
 - At least one provider:
   - Codex CLI login
   - Claude CLI login
-  - Anthropic/OpenAI-compatible/DeepSeek-compatible API key
+  - Anthropic/OpenAI-compatible/DeepSeek-compatible/xAI API key
 
 ## Installation
 
@@ -235,6 +245,14 @@ Choose a provider in the UnrealAgent settings panel.
 | Anthropic API | API key or `ANTHROPIC_API_KEY` |
 | OpenAI-compatible API | API key or `OPENAI_API_KEY` |
 | DeepSeek-compatible API | API key or `DEEPSEEK_API_KEY` |
+| Grok (xAI) | API key or `XAI_API_KEY` |
+
+Supports Grok (xAI).
+
+1. In the chat model list, choose **Grok 4.7**. That selection activates the xAI provider.
+2. Save an API key in the Grok (xAI) settings field, or set `XAI_API_KEY`.
+3. Requests go to `https://api.x.ai/v1` Chat Completions. The default model is `grok-4.7`.
+4. On Windows, a key saved in settings is protected with the user account (DPAPI). Elsewhere, use `XAI_API_KEY`. Do not commit the key.
 
 Prefer settings or environment variables for API keys. Do not paste secrets into chat prompts.
 

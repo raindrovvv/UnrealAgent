@@ -94,7 +94,7 @@
                 <div class="flex flex-col gap-2.5">
                     <div class="text-[10px] font-bold text-[#666] uppercase tracking-widest">API 키</div>
                     <p class="text-[12px] text-[#888] leading-relaxed">
-                        키를 입력하지 않으면 환경변수(ANTHROPIC_API_KEY / OPENAI_API_KEY / DEEPSEEK_API_KEY)를 사용합니다.
+                        키를 입력하지 않으면 환경변수(ANTHROPIC_API_KEY / OPENAI_API_KEY / DEEPSEEK_API_KEY / XAI_API_KEY)를 사용합니다.
                         빈 값으로 저장하면 저장된 키가 제거됩니다.
                     </p>
 
@@ -143,6 +143,23 @@
                                 저장
                             </button>
                             @if (RecentlySaved.Contains("deepseek"))
+                            {
+                                <span class="text-[11px] text-[#4ba96c] font-semibold whitespace-nowrap">✓ 저장됨</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-[12px] text-[#888]">Grok (xAI)</label>
+                        <div class="flex gap-2 items-center">
+                            <input type="password"
+                                   @bind="XaiKeyInput"
+                                   placeholder="@(Auth.HasStoredApiKey("xai") ? "저장됨 — 새 키 입력 시 교체" : "xai-...")"
+                                   class="flex-1 bg-[#151515] border border-[#333] rounded px-3 py-2 text-sm font-mono text-[#ccc] outline-none focus:border-[#0070e0]/50 focus:ring-1 focus:ring-[#0070e0]/20 transition-all placeholder:text-[#555]" />
+                            <button @onclick='() => { SaveApiKey("xai", XaiKeyInput); XaiKeyInput = ""; }' class="px-3 py-2 border border-[#333] text-[#ccc] text-sm font-medium rounded hover:bg-white/5 transition-colors">
+                                저장
+                            </button>
+                            @if (RecentlySaved.Contains("xai"))
                             {
                                 <span class="text-[11px] text-[#4ba96c] font-semibold whitespace-nowrap">✓ 저장됨</span>
                             }

@@ -2,6 +2,12 @@
 
 All notable changes to UnrealAgent will be documented here.
 
+## [Unreleased]
+
+### Added
+
+- Grok (xAI) provider on the OpenAI-compatible Chat Completions path. Default model is `grok-4.7`. The API key comes from settings or `XAI_API_KEY`.
+
 ## [0.1.0-alpha] - 2026-06-15
 
 ### Added

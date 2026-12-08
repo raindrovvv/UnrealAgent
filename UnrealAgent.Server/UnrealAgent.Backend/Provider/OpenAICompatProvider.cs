@@ -14,7 +14,7 @@ using Block = UnrealAgent.Backend.Core.Block;
 namespace UnrealAgent.Backend.Provider;
 
 /// <summary>
-/// OpenAI 호환 API(DeepSeek, OpenAI)를 호출하는 모델 공급자입니다.
+/// OpenAI 호환 API(OpenAI, DeepSeek, xAI Grok)를 호출하는 모델 공급자입니다.
 /// </summary>
 public sealed class OpenAICompatProvider(
     IHttpClientFactory HttpClientFactory,
@@ -45,13 +45,12 @@ public sealed class OpenAICompatProvider(
                 yield break;
             }
 
-            string BaseUrl = ModelProvider == AuthConfig.DeepSeekProvider
-                ? "https://api.deepseek.com"
-                : "https://api.openai.com/v1";
-
-            string ApiKey = ModelProvider == AuthConfig.DeepSeekProvider
-                ? Auth.DeepSeekApiKey!
-                : Auth.OpenAIApiKey!;
+            if (!OpenAICompatEndpoints.TryResolve(ModelProvider, Auth, out string BaseUrl, out string ApiKey))
+            {
+                yield return new ChatEvent.System($"지원하지 않는 OpenAI 호환 프로바이더입니다: {ModelProvider}");
+                yield return new ChatEvent.Done();
+                yield break;
+            }
 
             bool bUseMaxCompletionTokens = ModelSettings.Current.bUsesMaxCompletionTokens;
 
